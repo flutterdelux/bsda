@@ -35,7 +35,7 @@ The current scaffold uses GetIt service location with constructor injection into
 
 ## Middleware and security
 
-Shared middleware can provide request logging, error handling, authentication, and role checks. Having middleware in the shared directory does not mean endpoints are protected: mount and configure it intentionally, and verify ordering in the request pipeline. See [Authentication & Authorization](/guides/authentication-authorization).
+Shared middleware can provide request logging, error handling, authentication, and role checks. Having middleware in the shared directory does not mean endpoints are protected: mount and configure it intentionally, and verify ordering in the request pipeline.
 
 ## Environment and secrets
 

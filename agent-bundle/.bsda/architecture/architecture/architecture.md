@@ -60,8 +60,6 @@ This is a dependency rule, not a requirement to introduce an interface for every
 
 `bsda_cli` currently scaffolds a Shelf workspace, API versions and features, Freezed/JsonSerializable models, sequence methods/routes, SQL migrations and SQL seeds. The generated examples use PostgreSQL. This implementation is an automation baseline, not proof that every architecture recommendation is generated or enforced.
 
-For example, the shared bundle contains authentication and role middleware primitives, but the generated routes do not automatically apply an authorization policy. Similarly, model fallback for sequence return models is supported by the CLI, while request models remain feature-scoped. The [Structure](structure) and [Authentication & Authorization](/guides/authentication-authorization) pages call out these implementation boundaries.
-
 ## Further reading
 
 - [Foundations](foundations)
