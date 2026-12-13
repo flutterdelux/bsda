@@ -1,0 +1,65 @@
+name: Build & Publish Agent Bundle
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'getting-started.md'
+      - 'architecture/**'
+      - 'conventions/**'
+      - 'guides/**'
+      - 'scripts/build-agent-bundle.mjs'
+      - '.github/workflows/agent-bundle.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: agent-bundle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-agent-bundle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build agent bundle
+        run: node scripts/build-agent-bundle.mjs
+
+      - name: Commit updated agent-bundle to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add agent-bundle/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(agents): update agent-bundle"
+            git push
+          else
+            echo "No changes in agent-bundle."
+          fi
+
+      - name: Package agent-bundle.zip
+        run: |
+          cd agent-bundle
+          zip -r ../bsda-agent-bundle.zip .
+
+      - name: Upload zip to latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: agent-bundle-latest
+          name: BSDA AI Agent Bundle (Latest)
+          body: |
+            Official AI Agent context bundle (`AGENTS.md` + `.bsda/architecture/`) generated automatically from the BSDA documentation.
+            Extract the contents of `bsda-agent-bundle.zip` directly into the root of your Dart/BSDA backend workspace.
+          files: bsda-agent-bundle.zip
+          prerelease: false
