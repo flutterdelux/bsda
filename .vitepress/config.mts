@@ -36,9 +36,7 @@ const sidebar = [
     items: [
       { text: 'Development Workflow', link: '/guides/development-workflow' },
       { text: 'Testing Strategy', link: '/guides/testing-strategy' },
-      { text: 'Authentication & Authorization', link: '/guides/authentication-authorization' },
       { text: 'Migrations & Seeds', link: '/guides/migrations-and-seeds' },
-      { text: 'Anti-Patterns', link: '/guides/anti-patterns' },
     ],
   },
   {
